@@ -42,7 +42,7 @@
 
   onMount(async () => {
     loadStorage();
-    const topo = await import('world-atlas/countries-110m.json');
+    const topo = await import('world-atlas/countries-50m.json');
     const src = topo.default ?? topo;
     const fc = feature(src, src.objects.countries);
     allCountries = fc.features.filter(f => f.id && COUNTRY_NAMES[f.id] && !SKIP_IDS.has(f.id));
